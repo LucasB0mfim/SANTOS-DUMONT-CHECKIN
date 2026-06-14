@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="Check-Ins" icon-name="standard:event">
+        <div class="slds-p-around_medium">
+            <template if:true={checkIns.length}>
+                <template for:each={checkIns} for:item="checkin">
+                    <div key={checkin.Id} class="slds-box slds-m-bottom_small slds-theme_shade">
+                        <p><b>Check-In:</b> {checkin.Name}</p>
+                        <p><b>Assento:</b> {checkin.Numero_do_Assento__c}</p>
+                        <p><b>Horário do Voo:</b> {checkin.Horario_do_Voo__c}</p>
+                        <p><b>Horário do Check-In:</b> {checkin.Horario_de_Check_in__c}</p>
+                    </div>
+                </template>
+            </template>
+            <template if:false={checkIns.length}>
+                <p>Nenhum check-in encontrado.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
